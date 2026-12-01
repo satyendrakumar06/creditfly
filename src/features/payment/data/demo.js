@@ -1,0 +1,25 @@
+// DEMO DATA ONLY. Generated deterministically; none of it is real money or real customers.
+let seed=42;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;
+export const BASE=new Date(2026,10,15,18,0,0);
+export const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+export const inrK=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':inr(n);
+export const fmtDate=d=>new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+export const fmtTime=d=>new Date(d).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+export const iso=d=>new Date(d).toISOString().slice(0,10);
+const NAMES=['Aarav Mehta','Diya Sharma','Rohan Iyer','Ananya Gupta','Kabir Singh','Meera Nair','Vihaan Rao','Ishita Das','Arjun Patel','Saanvi Reddy','Aditya Joshi','Kiara Menon','Neel Kapoor','Tara Bose'];
+export const METHODS=['UPI','Card','Net Banking','Wallet'];export const STATUSES=['Successful','Failed','Pending','Refunded'];
+const pick=()=>{const r=rnd();return r<.5?'UPI':r<.78?'Card':r<.92?'Net Banking':'Wallet'};
+const FAIL=['Insufficient funds (sample)','Authentication not completed (sample)','Bank declined (sample)','Timed out (sample)'];
+export const TXNS=Array.from({length:96},(_,i)=>{const r=rnd();const status=r<.78?'Successful':r<.88?'Failed':r<.95?'Pending':'Refunded';const d=new Date(BASE.getTime()-Math.floor(rnd()*60*864e5)-Math.floor(rnd()*864e5));const cust=NAMES[Math.floor(rnd()*NAMES.length)];
+ return{id:'TXN-DEMO-'+(10200+i),order:'ORD-'+(5000+Math.floor(rnd()*4000)),customer:cust,email:cust.split(' ')[0].toLowerCase()+'@example.com',amount:Math.round((200+rnd()**2*24800)/10)*10,method:pick(),date:d.toISOString(),status,fee:0,ref:'GW-DEMO-'+Math.floor(rnd()*9e6+1e6),reason:status==='Failed'?FAIL[Math.floor(rnd()*4)]:''}}).sort((a,b)=>b.date.localeCompare(a.date)).map(t=>({...t,fee:Math.round(t.amount*.02)}));
+export const OK=TXNS.filter(t=>t.status==='Successful');
+export const sum=a=>a.reduce((s,x)=>s+x.amount,0);
+export const TOTALS={volume:sum(TXNS.filter(t=>t.status!=='Failed')),ok:OK.length,failed:TXNS.filter(t=>t.status==='Failed').length,pending:TXNS.filter(t=>t.status==='Pending').length,refunds:sum(TXNS.filter(t=>t.status==='Refunded')),rate:Math.round(OK.length/TXNS.length*1000)/10};
+export const REFUNDS0=TXNS.filter(t=>t.status==='Refunded').map((t,i)=>({id:'RFD-DEMO-'+(300+i),txn:t.id,amount:Math.round(t.amount*(i%2?1:.5)),reason:['Customer request','Duplicate payment','Order cancelled','Product not delivered'][i%4],status:'Completed',date:t.date}));
+export const SETTLEMENTS=Array.from({length:16},(_,i)=>{const d=new Date(BASE.getTime()-i*4*864e5);const st=i===0?'Pending':i===1?'Processing':'Completed';return{id:'STL-DEMO-'+(2100-i),date:d.toISOString(),amount:Math.round(180000+rnd()*320000),count:Math.floor(24+rnd()*40),status:st,utr:st==='Completed'?'UTR-DEMO-'+Math.floor(rnd()*9e8+1e8):'—'}});
+export const PAYREC=OK.slice(0,48).map((t,i)=>({id:t.id,customer:t.customer,amount:t.amount,date:t.date,matched:i%9!==4&&i%13!==7,reason:i%13===7?'Amount mismatch (sample)':'No settlement record yet (sample)',settle:'STL-DEMO-'+(2090-(i%12))}));
+export const DAILY=(()=>{const m={};TXNS.forEach(t=>{const k=iso(t.date);m[k]=m[k]||{volume:0,ok:0,failed:0};if(t.status==='Failed')m[k].failed++;else{m[k].volume+=t.amount;if(t.status==='Successful')m[k].ok++}});return Array.from({length:30},(_,i)=>{const d=iso(BASE.getTime()-(29-i)*864e5);return{label:new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}),...(m[d]||{volume:0,ok:0,failed:0})}})})();
+export const MONTHLY=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'].map((m,i)=>({m,revenue:Math.round((4.2+i*.55+Math.sin(i)*.6+(i>8?1.2:0))*10)/10,payments:Math.round(1800+i*210+Math.cos(i)*90)}));
+export const MIX=METHODS.map(m=>({name:m,value:TXNS.filter(t=>t.method===m).length}));
+export const MIX_COLORS=['#008E5E','#008E5E','#5EDDA7','#F59E0B'];
+export const CUSTOMERS=Object.values(TXNS.reduce((a,t)=>{const c=a[t.customer]=a[t.customer]||{name:t.customer,email:t.email,orders:0,spent:0,last:t.date};c.orders++;if(t.status==='Successful')c.spent+=t.amount;return a},{}));

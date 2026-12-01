@@ -1,0 +1,3 @@
+const v=n=>`rgb(var(--${n}) / <alpha-value>)`;
+const greens={50:'#f2fff8',100:'#e5fff1',200:'#c7f7df',300:'#8befc7',400:'#5edda7',500:'#4cd094',600:'#05b47b',700:'#008e5e',800:'#2f7455',900:'#174634',950:'#0b2c20'};
+export default{darkMode:'class',content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{bg:v('bg'),card:v('card'),ink:v('ink'),mute:v('mute'),line:v('line'),brand:v('brand'),mint:v('mint'),deep:v('deep'),accent:v('accent'),bright:v('bright'),leaf:v('leaf'),neon:v('neon'),green:greens,emerald:greens,teal:greens,night:'#07201B'},fontFamily:{sans:['"Inter"','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']}}},plugins:[]}

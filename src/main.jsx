@@ -1,0 +1,2 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import {BrowserRouter} from 'react-router-dom';import {ThemeProvider} from './context/ThemeContext';import {ContactProvider} from './context/ContactContext';import App from './App';import './index.css';
+createRoot(document.getElementById('root')).render(<React.StrictMode><ThemeProvider><ContactProvider><BrowserRouter><App/></BrowserRouter></ContactProvider></ThemeProvider></React.StrictMode>);
