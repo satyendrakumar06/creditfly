@@ -1,11 +1,11 @@
 // src/pages/loans/PersonalLoanPage.jsx
-// Premium Personal Loan landing page: LoanHero (phone mockup) + highlights + editorial benefits + image collage
+// Premium Personal Loan landing page: LoanHero (phone mockup) + highlights + editorial benefits + bento use-case collage
 // + scroll-driven 3-step phone journey + pay-day band + FAQ accordion + final CTA. React + Tailwind + GSAP.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Check, Plus, Calculator, Stethoscope, Heart, Plane, Home, GraduationCap, Sparkles, Smartphone, Upload, Banknote, Eye, Activity, CalendarCheck, ShieldCheck, LifeBuoy, Landmark } from 'lucide-react';
+import { ArrowRight, Check, Plus, Calculator, Plane, GraduationCap, Gem, UserRound, HeartPulse, Smartphone, Upload, Banknote, Eye, Activity, CalendarCheck, ShieldCheck, LifeBuoy, Landmark } from 'lucide-react';
 import ButtonArrow from '../../components/ButtonArrow';
 import { Section } from '../../components/ui';
 import { DISCLAIMER } from '../../loanData';
@@ -23,15 +23,32 @@ const WHY = [
     ['Track in real time', 'See your application status online, from submission to disbursal.', Activity],
     ['Support when you need it', 'Reach our team anytime for help with your application or repayment.', LifeBuoy],
 ];
-// Photos: put files at /public/images/personal-loan/<key>.jpg. Until then the gradient + icon shows.
-const TILES = [
-    ['Medical needs', Stethoscope, 'medical', 'col-span-2 md:row-span-2', 'from-brand to-mint'],
-    ['Weddings', Heart, 'wedding', '', 'from-brand to-night'],
-    ['Travel', Plane, 'travel', 'md:row-span-2', 'from-night to-brand'],
-    ['Home upgrades', Home, 'home', '', 'from-mint to-brand'],
-    ['Education', GraduationCap, 'education', 'md:col-span-2', 'from-brand to-night'],
-    ['Anything personal', Sparkles, 'personal', 'col-span-2', 'from-brand to-mint'],
-];
+
+// Use-case tiles. Photos: /public/images/personal-loan/<k>.jpg. Until then the green gradient shows.
+// side = icon left, text right | big = larger title | to = link of the tile
+const T = {
+    medical: {
+        k: 'medical', t: 'Medical needs', d: 'Take care of what matters most', I: HeartPulse, to: '/loans/apply', side: true, big: true,
+        ov: 'bg-gradient-to-r from-[#0b6f4d]/95 via-[#0e7a56]/60 to-transparent', pos: 'object-right',
+    },
+    education: {
+        k: 'education', t: 'Education', d: 'Invest in a brighter future', I: GraduationCap, to: '/loans/education-loan', side: true, big: true,
+        ov: 'bg-gradient-to-r from-[#0b6f4d]/95 via-[#0e7a56]/60 to-transparent', pos: 'object-right',
+    },
+    weddings: {
+        k: 'wedding', t: 'Weddings', d: 'Celebrate your special moments', I: Gem, to: '/loans/apply', side: true,
+        ov: 'bg-gradient-to-r from-[#0b6f4d]/90 via-[#0e7a56]/40 to-transparent', pos: 'object-center',
+    },
+    personal: {
+        k: 'personal', t: 'Anything personal', d: 'For all your personal needs', I: UserRound, to: '/loans/apply', side: false,
+        ov: 'bg-gradient-to-r from-[#0b6f4d]/90 via-[#0e7a56]/35 to-transparent', pos: 'object-center',
+    },
+    travel: {
+        k: 'travel', t: 'Travel', d: 'Explore more, worry less', I: Plane, to: '/loans/apply', side: false,
+        ov: 'bg-gradient-to-br from-[#0b6f4d]/80 via-[#0b6f4d]/15 to-black/20', pos: 'object-center',
+    },
+};
+
 const STEPS3 = [
     ['Step 01', 'Share your details.', 'Fill in a short form.'],
     ['Step 02', 'Verify online.', 'Upload documents and complete e-KYC.'],
@@ -105,6 +122,49 @@ function HeroPhone() {
         </Phone></div>
         <p className="text-center text-[11px] text-mute mt-2">Illustration of the application flow</p>
     </div>;
+}
+
+/* ───────────── use-case bento tile ───────────── */
+function Tile({ tile, className = '' }) {
+    const { k, t, d, I, to, side, big, ov, pos } = tile;
+    return (
+        <Link
+            to={to}
+            data-tile
+            aria-label={t}
+            className={`group relative block overflow-hidden rounded-[22px] md:rounded-[28px] bg-gradient-to-br from-[#0e7a56] to-[#005B50] shadow-[0_18px_40px_-18px_rgba(0,91,80,.45)] min-h-0 ${className}`}
+        >
+            <img
+                src={`/images/personal-loan/${k}.jpg`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onError={e => { e.currentTarget.style.display = 'none'; }}
+                className={`absolute inset-0 w-full h-full object-cover ${pos} transition-transform duration-700 group-hover:scale-105`}
+            />
+            <span aria-hidden="true" className={`absolute inset-0 ${ov}`} />
+
+            {/* icon + text (top) */}
+            <div className={`absolute left-4 top-4 md:left-8 md:top-8 right-4 text-white ${side ? 'flex items-start gap-3 md:gap-4' : 'flex flex-col items-start gap-3'}`}>
+                {/* icon badge */}
+                <span className="relative shrink-0 size-9 md:size-[44px]">
+                    {/* soft glow */}
+                    <span aria-hidden="true" className="absolute -inset-1.5 rounded-[20px] bg-[#34d399]/40 blur-xl opacity-50 transition-opacity duration-500 group-hover:opacity-100" />
+                    {/* glass box */}
+                    <span className="relative grid place-items-center size-full overflow-hidden rounded-[11px] md:rounded-[14px] bg-gradient-to-br from-[#34d399] via-[#10b981] to-[#047857] shadow-[0_8px_18px_-8px_rgba(0,0,0,.45)] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:rotate-[-4deg] group-hover:scale-105">
+                        {/* top shine */}
+                        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
+                        <I aria-hidden="true" className="relative size-[18px] md:size-[22px] drop-shadow-[0_2px_3px_rgba(0,50,30,.4)]" strokeWidth={2.1} />
+                    </span>
+                </span>
+
+                <div className={side ? 'pt-0 md:pt-0.5' : ''}>
+                    <h3 className={`font-extrabold leading-tight ${big ? 'text-base md:text-[20px]' : 'text-base md:text-xl'}`}>{t}</h3>
+                    <p className={`mt-1 text-white/90 leading-snug max-w-[20ch] md:max-w-[24ch] ${big ? 'text-xs md:text-[16px]' : 'text-xs md:text-[15px]'}`}>{d}</p>
+                </div>
+            </div>
+        </Link>
+    );
 }
 
 /* ───────────── 3-step journey ───────────── */
@@ -327,17 +387,34 @@ export default function PersonalLoanPage() {
             </div>
         </Section>
 
-        {/* use it for what matters: image collage */}
-        <Section id="uses" eyebrow="Use cases" title={<>Use It for <span className="grad-text">What Matters</span></>} className="bg-card/30">
-            <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[180px] gap-3 md:gap-4">
-                {TILES.map(([t, I, k, span, g]) => <figure key={k} data-tile className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br ${g} ${span}`}>
-                    <I aria-hidden="true" size={110} strokeWidth={1.2} className="absolute -right-6 -bottom-6 text-white/15" />
-                    <img src={`/images/personal-loan/${k}.jpg`} alt={t} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none'; }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                    <figcaption className="absolute left-4 bottom-4 right-4 flex items-center gap-2 text-white font-extrabold text-base md:text-lg"><I size={18} className="shrink-0" />{t}</figcaption>
-                </figure>)}
+        {/* use it for what matters: bento collage */}
+        <section id="uses" className="relative py-8 md:py-14 bg-card/30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="max-w-2xl">
+                    <h2 className="section-title">Use It for <span className="grad-text">What Matters</span></h2>
+                    <p className="mt-2 md:mt-3 text-sm md:text-lg text-mute">From everyday needs to bigger plans, Creditfly is there for you.</p>
+                </div>
+
+                <div className="mt-6 md:mt-10 grid grid-cols-2 auto-rows-[165px] gap-3 md:flex md:gap-4 md:h-[580px] lg:h-[600px]">
+                    {/* left column */}
+                    <div className="contents md:flex md:flex-col md:gap-4 md:flex-[747] md:min-w-0">
+                        <Tile tile={T.medical} className="col-span-2 md:flex-[310]" />
+                        <Tile tile={T.education} className="col-span-2 md:flex-[262]" />
+                    </div>
+
+                    {/* middle column */}
+                    <div className="contents md:flex md:flex-col md:gap-4 md:flex-[387] md:min-w-0">
+                        <Tile tile={T.weddings} className="md:flex-[270]" />
+                        <Tile tile={T.personal} className="md:flex-[306]" />
+                    </div>
+
+                    {/* right column */}
+                    <div className="contents md:flex md:flex-col md:flex-[341] md:min-w-0">
+                        <Tile tile={T.travel} className="col-span-2 md:flex-1" />
+                    </div>
+                </div>
             </div>
-        </Section>
+        </section>
 
         <Steps />
         <PayDay />
