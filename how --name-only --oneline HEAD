@@ -1,0 +1,15 @@
+[33mcommit ae76441168481877f6cacbfec67809f8fead3b8f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: satyendrakumar06 <151645974+satyendrakumar06@users.noreply.github.com>
+Date:   Wed Dec 2 12:57:03 2026 +0530
+
+    update use cases section
+
+ public/menu/dynamic-qr.jpg           | Bin [31m192360[m -> [32m68370[m bytes
+ public/menu/pos-machine.jpg          | Bin [31m140014[m -> [32m67194[m bytes
+ public/menu/qr-payments.jpg          | Bin [31m187642[m -> [32m59779[m bytes
+ public/menu/qr-soundbox.svg          |  32 [31m----------[m
+ public/menu/qr_soundbox-700.webp     | Bin [31m45394[m -> [32m0[m bytes
+ public/menu/smart-speaker.jpg        | Bin [31m183323[m -> [32m59940[m bytes
+ public/menu/smart-speaker.png        | Bin [31m0[m -> [32m1472309[m bytes
+ src/pages/loans/PersonalLoanPage.jsx | 119 [32m++++++++++++++++++++++++++++[m[31m-------[m
+ 8 files changed, 98 insertions(+), 53 deletions(-)
