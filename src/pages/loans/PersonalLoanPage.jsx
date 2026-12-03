@@ -423,7 +423,7 @@ export default function PersonalLoanPage() {
             <Faqs />
         </Section>
 
-        <div className="max-w-3xl mx-auto px-4 pb-4"><Disclaimer>{DISCLAIMER}</Disclaimer></div>
+        {/* <div className="max-w-3xl mx-auto px-4 pb-4"><Disclaimer>{DISCLAIMER}</Disclaimer></div> */}
 
         {/* final CTA */}
         {/* <section className="py-6 md:py-12">
