@@ -214,7 +214,7 @@ const J_STOPS = [
     { I: Landmark, t: "Customer's bank", s: 'Approves or declines' },
 ];
 const J_LAYOUT = {
-    desk: { vb: '0 0 1200 560', d: 'M90,420 C200,420 250,210 360,210 S500,340 610,340 S760,200 860,200 S1010,380 1110,380', pts: [[90, 420], [360, 210], [610, 340], [860, 200], [1110, 380]], side: ['below', 'above', 'below', 'above', 'below'] },
+    desk: { vb: '0 0 1900 560', d: 'M100,420 C310,420 400,210 570,210 S830,340 975,340 S1235,200 1400,200 S1660,380 1790,380', pts: [[100, 420], [570, 210], [975, 340], [1400, 200], [1790, 380]], side: ['below', 'above', 'below', 'above', 'below'] },
     mob: { vb: '0 0 360 620', d: 'M80,70 C80,120 250,130 250,190 S130,270 130,320 S260,390 260,440 S150,510 150,560', pts: [[80, 70], [250, 190], [130, 320], [260, 440], [150, 560]], side: ['r', 'l', 'r', 'l', 'r'] },
 };
 const HEADER_H = 88; // header ki approx height (px); heading header ke neeche chhup rahi ho to badhao, zyada gap ho to ghatao
@@ -245,18 +245,18 @@ function Journey() {
         return () => ctx.revert();
     }, [desk]);
     const lab = (i, x, y, r) => desk
-        ? (cfg.side[i] === 'above' ? { x, ty: y - r - 38, sy: y - r - 14, a: 'middle' } : { x, ty: y + r + 32, sy: y + r + 56, a: 'middle' })
+        ? (cfg.side[i] === 'above' ? { x, ty: y - r - 44, sy: y - r - 16, a: 'middle' } : { x, ty: y + r + 40, sy: y + r + 66, a: 'middle' })
         : (cfg.side[i] === 'l' ? { x: x - r - 14, ty: y - 2, sy: y + 20, a: 'end' } : { x: x + r + 14, ty: y - 2, sy: y + 20, a: 'start' });
-    return <section id="journey" ref={sec} style={RM ? undefined : { height: `calc(100svh - ${HEADER_H}px)` }} className={`relative flex flex-col overflow-hidden ${RM ? 'py-6 md:py-12' : 'min-h-[560px]'}`}>
+    return <section id="journey" ref={sec} style={RM ? undefined : { height: `calc(100svh - ${HEADER_H}px)`, minHeight: 520 }} className={`relative flex flex-col overflow-hidden ${RM ? 'py-6 md:py-12' : 'pt-6 md:pt-8'}`}>
         {/* baaki sections jaisa hi gap */}
-        <Wrap className="w-full pt-6 md:pt-12">
+        <Wrap className="w-full">
             <h2 className="section-title">
                 <span className="block">One Click.</span>
                 <span className="block"><span className="grad-text">A Journey of Connections.</span></span>
             </h2>
         </Wrap>
-        <div className={`min-h-0 px-2 sm:px-6 max-w-[1050px] mx-auto w-full ${RM ? 'h-[520px]' : 'flex-1'}`}>
-            <svg viewBox={cfg.vb} className="w-full h-full" role="img" aria-label="A payment travels from the customer through checkout, the Creditfly gateway and the payment network to the customer's bank.">
+        <div className={`px-4 sm:px-6 max-w-7xl mx-auto w-full min-h-0 ${RM ? '' : 'flex-1'}`}>
+            <svg viewBox={cfg.vb} preserveAspectRatio="xMidYMid meet" className={`block mx-auto ${RM ? 'w-full h-auto' : 'w-full h-full'}`} role="img" aria-label="A payment travels from the customer through checkout, the Creditfly gateway and the payment network to the customer's bank.">
                 <defs><filter id="jglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
 
                 {/* pehle path + packet, taaki nodes ke peeche rahein */}
@@ -266,18 +266,18 @@ function Journey() {
 
                 {/* nodes baad me, taaki packet inke neeche se nikle */}
                 {J_STOPS.map(({ I, t, s }, i) => {
-                    const [x, y] = cfg.pts[i], big = i === 2, r = big ? (desk ? 44 : 36) : (desk ? 30 : 26), ic = Math.round(r * .9), on = i <= act, l = lab(i, x, y, r);
+                    const [x, y] = cfg.pts[i], big = i === 2, r = big ? (desk ? 56 : 36) : (desk ? 38 : 26), ic = Math.round(r * .9), on = i <= act, l = lab(i, x, y, r);
                     return <g key={t}>
                         {big && on && <circle className="pg-ring stroke-brand" cx={x} cy={y} r={r + 12} fill="none" strokeWidth="2" style={{ transformOrigin: `${x}px ${y}px` }} />}
                         <circle cx={x} cy={y} r={r} strokeWidth="2" className={`transition-colors duration-500 ${on ? 'fill-brand stroke-brand' : 'fill-bg stroke-line'}`} />
                         <I x={x - ic / 2} y={y - ic / 2} size={ic} className={`transition-colors duration-500 ${on ? 'text-white' : 'text-mute'}`} />
-                        <text x={l.x} y={l.ty} textAnchor={l.a} className={`font-extrabold transition-colors duration-500 ${i === act ? 'fill-brand' : on ? 'fill-current' : 'fill-mute'}`} style={{ fontSize: desk ? 22 : 17 }}>{t}</text>
-                        <text x={l.x} y={l.sy} textAnchor={l.a} className="fill-mute" style={{ fontSize: desk ? 15 : 13 }}>{s}</text>
+                        <text x={l.x} y={l.ty} textAnchor={l.a} className={`font-extrabold transition-colors duration-500 ${i === act ? 'fill-brand' : on ? 'fill-current' : 'fill-mute'}`} style={{ fontSize: desk ? 28 : 17 }}>{t}</text>
+                        <text x={l.x} y={l.sy} textAnchor={l.a} className="fill-mute" style={{ fontSize: desk ? 19 : 13 }}>{s}</text>
                     </g>;
                 })}
             </svg>
         </div>
-        {!RM && <p className="pb-6 md:pb-12 pt-2 text-center text-xs font-semibold text-mute">Scroll to follow a {AMT} payment · Simulation</p>}
+        {!RM && <p className="pb-4 pt-1 text-center text-xs font-semibold text-mute">Scroll to follow a {AMT} payment · Simulation</p>}
     </section>;
 }
 
