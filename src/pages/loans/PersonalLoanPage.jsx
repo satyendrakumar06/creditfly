@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Check, Plus, Calculator, Plane, GraduationCap, Gem, UserRound, HeartPulse, Smartphone, Upload, Banknote, Eye, Activity, CalendarCheck, ShieldCheck, LifeBuoy, Landmark } from 'lucide-react';
 import ButtonArrow from '../../components/ButtonArrow';
 import { Section } from '../../components/ui';
+import { Faq } from '../../components/sections';
 import { DISCLAIMER } from '../../loanData';
 import { LoanHero, Disclaimer, ContactButton } from '../../components/loans/LoanKit';
 
@@ -293,27 +294,27 @@ function PayCalendar() {
         return () => ctx.revert();
     }, []);
     return <div ref={root} className="max-w-sm mx-auto w-full">
-        <div className="flex items-center justify-between text-sm"><b>Your month</b><span className="text-[11px] font-semibold text-white/60 border border-white/20 rounded-full px-2 py-0.5">Illustration</span></div>
+        <div className="flex items-center justify-between text-sm"><b>Your month</b><span className="text-[11px] font-semibold text-mute border border-line/70 dark:border-white/20 rounded-full px-2 py-0.5">Illustration</span></div>
         <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-xs">
             {Array.from({ length: 30 }, (_, k) => k + 1).map(d => {
                 const today = d === 12, pay = d === 28;
-                return <span key={d} data-d={d} className={`relative aspect-square grid place-items-center rounded-full font-semibold ${today ? 'ring-2 ring-mint text-mint' : pay ? 'pd-pay grad text-white' : 'text-white/70'}`}><i aria-hidden="true" className="pd-h absolute inset-0 rounded-full bg-brand/40 opacity-0" /><span className="relative">{d}</span></span>;
+                return <span key={d} data-d={d} className={`relative aspect-square grid place-items-center rounded-full font-semibold ${today ? 'ring-2 ring-brand text-brand dark:ring-mint dark:text-mint' : pay ? 'pd-pay grad text-white' : 'text-ink/75 dark:text-white/70'}`}><i aria-hidden="true" className="pd-h absolute inset-0 rounded-full bg-brand/25 dark:bg-brand/40 opacity-0" /><span className="relative">{d}</span></span>;
             })}
         </div>
-        <div className="mt-5 flex items-center justify-between text-xs text-white/70"><span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full ring-2 ring-mint" />Cash is short</span><ArrowRight size={14} className="text-mint" /><span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-brand" />Pay day</span></div>
+        <div className="mt-5 flex items-center justify-between text-xs text-mute"><span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full ring-2 ring-brand dark:ring-mint" />Cash is short</span><ArrowRight size={14} className="text-brand dark:text-mint" /><span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full bg-brand" />Pay day</span></div>
     </div>;
 }
-const PayDay = () => <section id="payday" className="relative overflow-hidden bg-night text-white py-10 md:py-14">
-    <span aria-hidden="true" className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand/20 blur-3xl" />
+const PayDay = () => <section id="payday" className="relative overflow-hidden bg-card text-ink border-y border-line/70 dark:bg-night dark:text-white dark:border-transparent py-10 md:py-14">
+    <span aria-hidden="true" className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand/5 blur-3xl dark:bg-brand/20" />
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-12 items-center">
         <div data-pl>
-            <p className="text-sm font-bold text-mint">Pay-day loan</p>
-            <h2 className="mt-2 text-2xl md:text-4xl font-extrabold leading-tight uppercase">Short on cash before salary day? <span className="grad-text">There’s a smaller loan for that</span></h2>
-            <p className="mt-3 text-white/75 md:text-lg max-w-xl">A pay-day loan covers urgent expenses until your next salary arrives. Borrow only what you need and repay on your pay date.</p>
-            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-white/60">Best for</p>
+            {/* <p className="text-sm font-bold text-brand dark:text-mint">Pay-day loan</p> */}
+            <h2 className="mt-2 text-2xl md:text-4xl font-extrabold leading-tight capitalize">Short on cash before salary day? <span className="grad-text">There’s a smaller loan for that</span></h2>
+            <p className="mt-3 text-mute md:text-lg max-w-xl">A pay-day loan covers urgent expenses until your next salary arrives. Borrow only what you need and repay on your pay date.</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-mute">Best for</p>
             <ul className="mt-3 grid gap-2.5">{PAYDAY_FOR.map(x => <li key={x} className="flex gap-3 items-center text-sm font-semibold"><span className="w-6 h-6 rounded-full grad text-white grid place-items-center shrink-0"><Check size={13} strokeWidth={3} /></span>{x}</li>)}</ul>
             <Link to="/loans/payday-loan" className="btn-p site-button mt-6">Get a Pay-Day Loan<ButtonArrow /></Link>
-            <p className="mt-3 text-sm text-white/60">Looking for a larger amount or a longer tenure? Continue with a personal loan above.</p>
+            <p className="mt-3 text-sm text-mute">Looking for a larger amount or a longer tenure? Continue with a personal loan above.</p>
         </div>
         <div data-pl><PayCalendar /></div>
     </div>
@@ -419,9 +420,7 @@ export default function PersonalLoanPage() {
         <Steps />
         <PayDay />
 
-        <Section id="faq" eyebrow="FAQ" title={<>Quick <span className="grad-text">Answers</span></>}>
-            <Faqs />
-        </Section>
+        <Faq items={FAQ} id="plfaq" title="Quick Answers" sub="Quick answers to what people ask most about Personal Loans." bg />
 
         {/* <div className="max-w-3xl mx-auto px-4 pb-4"><Disclaimer>{DISCLAIMER}</Disclaimer></div> */}
 
