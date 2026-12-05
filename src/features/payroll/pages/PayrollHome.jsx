@@ -135,13 +135,13 @@ export default function PayrollHome() {
 
   return (
     <div className="overflow-hidden">
-      
+
       {/* 1. HERO SECTION */}
       <section className="relative pt-6 md:pt-12 pb-8 md:pb-14 overflow-hidden">
         <div className="grid-bg absolute inset-0 pointer-events-none" />
         <div data-parallax="-18" className="absolute -top-20 right-0 w-96 h-96 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
         <div data-parallax="14" className="absolute top-40 -left-24 w-72 h-72 rounded-full bg-mint/20 blur-3xl pointer-events-none" />
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.05fr_.95fr] gap-8 lg:gap-12 items-center">
           <div className="max-w-3xl" data-r>
             <div className="chip !py-1.5">
@@ -190,7 +190,7 @@ export default function PayrollHome() {
           <div className="w-full min-w-0" data-r>
             <div className="glass glass-strong rounded-[32px] p-4 sm:p-7 shadow-2xl border border-brand/30 relative overflow-hidden backdrop-blur-2xl">
               <div className="absolute top-0 right-0 w-80 h-80 bg-brand/10 blur-3xl pointer-events-none" />
-              
+
               {/* Top Dashboard Window Header */}
               <div className="flex items-center justify-between pb-5 border-b border-line mb-6">
                 <div className="flex items-center gap-2.5">
@@ -414,7 +414,7 @@ export default function PayrollHome() {
                   <span className="text-mute uppercase tracking-wider">Employee Directory Snapshot</span>
                   <span className="text-brand dark:text-mint">15 Active Team Members</span>
                 </div>
-                
+
                 {[
                   { name: 'Priya Sharma', role: 'Senior Full Stack Engineer', dept: 'Engineering', id: 'CF-EMP-1001', st: 'Active' },
                   { name: 'Aanya Sen', role: 'Lead Product Manager', dept: 'Product & Design', id: 'CF-EMP-1003', st: 'Active' },
@@ -514,7 +514,7 @@ export default function PayrollHome() {
                   <span className="text-mute uppercase tracking-wider">Leave Balance Overview</span>
                   <span className="text-emerald-500">Live Quotas</span>
                 </div>
-                
+
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="p-3 rounded-xl bg-brand/10 border border-brand/20">
                     <span className="text-xs text-brand dark:text-mint font-bold block">Casual Leave</span>
@@ -803,7 +803,7 @@ export default function PayrollHome() {
               >
                 <div className="min-h-0 overflow-hidden">
                   <div className={`px-4 pb-5 sm:px-5 text-xs text-mute leading-relaxed border-t border-line/40 pt-3 transition-opacity duration-200 ${openFaq === idx ? 'opacity-100' : 'opacity-0'}`}>
-                  {faq.a}
+                    {faq.a}
                   </div>
                 </div>
               </div>

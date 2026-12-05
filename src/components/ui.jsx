@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'; import { useTheme } from '../context/ThemeContext';
-export function Logo({ className = 'h-8 md:h-9' }) { const { theme } = useTheme(); return <img src={theme === 'dark' ? '/logos/creditfly-horizontal-dark.png' : '/logos/creditfly-horizontal.png'} alt="Creditfly" className={`${className} w-auto`} width="144" height="44" decoding="async" /> }
+import { useEffect, useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
+export function Logo({ className = 'h-8 md:h-9', dark }) { const { theme } = useTheme(); const isDark = dark ?? theme === 'dark'; return <img src={isDark ? '/logos/creditfly-horizontal-dark.png' : '/logos/creditfly-horizontal.png'} alt="Creditfly" className={`${className} w-auto`} width="144" height="44" decoding="async" /> }
 export const Mark = ({ className = 'h-9' }) => <img src="/logos/creditfly-icon.png" alt="Creditfly" className={`${className} w-auto`} width="48" height="36" />;
 export function IconBox({ icon: I, tone = 'from-brand to-mint', size = 'w-12 h-12', iconSize = 22 }) { return <span className={`ic ${size} shrink-0 rounded-2xl bg-gradient-to-br ${tone} text-white grid place-items-center shadow-lg shadow-black/10`}><I size={iconSize} strokeWidth={2.2} /></span> }
 export function Section({ id, title, sub, children, className = '' }) { return <section id={id} className={`relative py-6 md:py-12 scroll-mt-24 ${className}`}><div className="max-w-7xl mx-auto px-4 sm:px-6">{title && <div data-r className="text-start max-w-7xl mb-8 md:mb-14"><h2 className="section-title">{title}</h2>{sub && <p className="section-sub mt-3 text-mute">{sub}</p>}</div>}{children}</div></section> }

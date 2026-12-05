@@ -436,7 +436,7 @@ export function Hero() {
     window.addEventListener('keydown', k); return () => { window.removeEventListener('keydown', k); document.body.style.overflow = prev };
   }, [on]);
 
-  return <section ref={ref} onClick={onBg} onPointerMove={onMove} onPointerLeave={onLeave} style={INTER_STYLE} className={`relative isolate md:min-h-[min(640px,100svh)] flex flex-col justify-center pt-24 md:pt-24 pb-8 overflow-hidden ${SECTION_TYPOGRAPHY}`}>
+  return <section data-hero ref={ref} onClick={onBg} onPointerMove={onMove} onPointerLeave={onLeave} style={INTER_STYLE} className={`dark bg-bg text-fg relative isolate md:min-h-[min(640px,100svh)] flex flex-col justify-center pt-24 md:pt-24 pb-8 overflow-hidden ${SECTION_TYPOGRAPHY}`}>
     <style>{`
       @keyframes icbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
       @keyframes tcaret{0%,49%{opacity:1}50%,100%{opacity:0}}
@@ -466,7 +466,7 @@ export function Hero() {
 
     <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
       {/* <span className="hs chip"><Sparkles size={13} />Loans · Payments · Payroll</span> */}
-      <h1 className="tilt mt-4 text-[30px] min-[400px]:text-[34px] leading-[1.08] sm:text-5xl lg:text-6xl 2xl:text-[68px] font-extrabold tracking-tight">
+      <h1 className="tilt mt-4 text-[30px] min-[400px]:text-[34px] leading-[1.08] sm:text-5xl lg:text-6xl 2xl:text-[68px] font-extrabold tracking-tight text-white">
         <span className="block overflow-hidden pb-0 leading-[1]"><Split text="One Platform." /></span>
         {/* typewriter line: screen reader ko poori line milti hai */}
         <span className="tw block pb-3">
@@ -476,7 +476,7 @@ export function Hero() {
           </span>
         </span>
       </h1>
-      <p className="hs mt-4 md:mt-5 text-[15px] leading-relaxed md:text-lg text-mute max-w-xl mx-auto">Creditfly helps individuals and businesses borrow, get paid, and manage money, without juggling multiple providers.</p>
+      <p className="hs mt-4 md:mt-5 text-[15px] leading-relaxed md:text-lg text-white/70 max-w-xl mx-auto">Creditfly helps individuals and businesses borrow, get paid, and manage money, without juggling multiple providers.</p>
       {/* <p className="hs mt-3 text-xs text-mute/70 hidden md:block">Tip: click anywhere to make some ripples</p> */}
     </div>
 
@@ -526,7 +526,7 @@ export function Hero() {
     {typeof document !== 'undefined' && createPortal(
       <div ref={ov} role="dialog" aria-modal="true" aria-label="Choose a Creditfly solution" onClick={() => toggle(false)}
         style={{ opacity: 0, visibility: 'hidden' }}
-        className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-card/75 backdrop-blur-2xl">
+        className="dark text-fg fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-card/75 backdrop-blur-2xl">
         <div className="relative min-h-full overflow-hidden grid place-items-center px-5 sm:px-8 py-20 md:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 w-[460px] h-[460px] rounded-full bg-mint/25 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-24 w-[520px] h-[520px] rounded-full bg-brand/20 blur-3xl" />
