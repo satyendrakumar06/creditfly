@@ -66,6 +66,13 @@ export function BottomNav() {
   useEffect(() => { setOpenService(null) }, [pathname]);
   const activeService = menuKeyFor(pathname);
   const selectedService = MENU_SERVICES.find(service => service.key === openService);
+  const MOBILE_SERVICE_NAMES = {
+    loans: 'Loans',
+    online: 'Online',
+    instore: 'In-Store',
+    payouts: 'Payouts',
+    software: 'Software',
+  };
   return <>
     {selectedService && <div id="mobile-service-options" role="region" aria-label={`${selectedService.nav} pages`} className="lg:hidden fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl border border-brand/20 glass glass-strong p-3 shadow-2xl">
       <div className="mb-2 flex items-center justify-between px-1">
@@ -80,15 +87,15 @@ export function BottomNav() {
         </Link>)}
       </div>
     </div>}
-    <nav aria-label="Main services" className="lg:hidden fixed bottom-2 inset-x-3 z-50 rounded-[22px] glass glass-strong flex items-stretch shadow-2xl" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav aria-label="Main services" className="lg:hidden fixed bottom-2 inset-x-2 z-50 h-[58px] rounded-[20px] glass glass-strong grid grid-cols-5 items-stretch shadow-2xl" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
       {MENU_SERVICES.map(service => {
         const Icon = service.icon;
         const active = activeService === service.key;
         const expanded = openService === service.key;
-        return <button key={service.key} type="button" aria-expanded={expanded} aria-controls={expanded ? 'mobile-service-options' : undefined} aria-pressed={active} onClick={() => setOpenService(expanded ? null : service.key)} className={`relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-2 text-center text-[9px] font-semibold leading-tight transition-colors active:scale-95 ${active || expanded ? 'text-brand dark:text-mint' : 'text-mute'}`}>
+        return <button key={service.key} type="button" aria-expanded={expanded} aria-controls={expanded ? 'mobile-service-options' : undefined} aria-pressed={active} onClick={() => setOpenService(expanded ? null : service.key)} className={`relative flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-center text-[8px] font-semibold leading-[1.05] whitespace-nowrap transition-colors active:scale-95 ${active || expanded ? 'text-brand dark:text-mint' : 'text-mute'}`}>
           {(active || expanded) && <span className="tab-pill" />}
           <Icon size={19} strokeWidth={active || expanded ? 2.5 : 2} className="relative shrink-0" />
-          <span className="relative">{service.nav}</span>
+          <span className="relative block max-w-full truncate">{MOBILE_SERVICE_NAMES[service.key]}</span>
         </button>;
       })}
     </nav>

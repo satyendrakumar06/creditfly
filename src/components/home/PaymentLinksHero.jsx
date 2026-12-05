@@ -220,7 +220,7 @@ export function PaymentLinksHero() {
     <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[.9fr_1.1fr] gap-12 lg:gap-8 items-center">
       <div>
         <span className="chip"><Link2 size={13} />Payment Links</span>
-        <h1 className="mt-4 text-4xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight leading-[1.08]">Collect Payments with <span className="grad-text">One Simple Link</span></h1>
+        <h1 className="hero-heading mt-4 text-4xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight leading-[1.08]">Collect Payments with <span className="grad-text">One Simple Link</span></h1>
         <p className="mt-4 text-mute text-base md:text-lg max-w-lg leading-relaxed">Create a payment link in seconds and share it on WhatsApp or SMS. Customers pay by UPI, card or net banking, with no website or app needed.</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={soon(pay.slug)} className="btn-p !py-3.5 !px-8">Get Started <ChevronRight size={16} /></Link>

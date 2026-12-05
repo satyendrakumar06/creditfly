@@ -14,6 +14,13 @@ const WORDS = ['Smarter Lending', 'Seamless Payments', 'Effortless Payroll', 'Un
 
 // bowl ke andar neeche, ek hi row me (horizontal) dikhne wali 5 services (menu wali categories)
 const ROW = MENU_SERVICES;
+const MOBILE_ROW_NAMES = {
+  loans: 'Loans',
+  online: 'Online',
+  instore: 'In-Store',
+  payouts: 'Payouts',
+  software: 'Software',
+};
 
 // ── settings (apni pasand se badal sakte ho) ──
 const FX = {
@@ -204,7 +211,7 @@ export function Hero() {
 
       {/* bowl ke andar: headline + text + button + 5 services (horizontal) */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <h1 className="text-[30px] min-[400px]:text-[34px] leading-[1.08] sm:text-5xl lg:text-[56px] 2xl:text-[64px] font-extrabold tracking-tight">
+        <h1 className="hero-heading text-[30px] leading-[1.08] sm:text-5xl lg:text-[56px] 2xl:text-[64px] font-extrabold tracking-tight">
           <span className="block overflow-hidden pb-2 leading-[1.2]"><Split text="One Platform." /></span>
           {/* typewriter line: screen reader ko poori line milti hai */}
           <span className="tw block pb-3">
@@ -226,7 +233,7 @@ export function Hero() {
           {ROW.map(s => <Link key={s.key} to={soon(s.slug)} aria-label={s.nav} className="group">
             <span data-pill className="h-full flex items-center gap-2.5 rounded-2xl glass glass-strong pl-2 pr-4 py-2 shadow-lg shadow-brand/10 transition-transform duration-300 group-hover:-translate-y-1">
               <span className="w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-xl grid place-items-center text-white bg-gradient-to-br from-brand to-mint"><s.icon size={18} /></span>
-              <b className="text-[13px] md:text-sm leading-tight whitespace-nowrap">{s.nav}</b>
+              <b className="text-[11px] md:text-sm leading-tight whitespace-nowrap"><span className="md:hidden">{MOBILE_ROW_NAMES[s.key]}</span><span className="hidden md:inline">{s.nav}</span></b>
             </span>
           </Link>)}
         </div>

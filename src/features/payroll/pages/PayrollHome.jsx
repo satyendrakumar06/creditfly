@@ -150,7 +150,7 @@ export default function PayrollHome() {
               <DemoTag>Phase 4</DemoTag>
             </div>
 
-            <h1 className="mt-4 text-[34px] leading-[1.08] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink">
+            <h1 className="hero-heading mt-4 text-[34px] leading-[1.08] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink">
               Payroll Simplified.
               <br />
               <span className="grad-text">
